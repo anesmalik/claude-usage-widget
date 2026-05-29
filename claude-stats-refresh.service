@@ -1,0 +1,11 @@
+[Unit]
+Description=Claude Code stats cache refresher
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/bash /home/anas/.config/conky/claude-refresh.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Claude Code conky widget
+After=graphical-session.target claude-stats-refresh.service
+Requires=claude-stats-refresh.service
+
+[Service]
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/home/anas/.config/conky/claude-conky-launch.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
